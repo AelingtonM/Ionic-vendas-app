@@ -1,0 +1,95 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Painel de Controle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="welcome-container ion-text-center ion-margin-bottom">
+    <h1>Olá, Administrador! 👋</h1>
+    <p>O que deseja gerenciar hoje?</p>
+  </div>
+
+  <ion-grid>
+    <ion-row>
+      <!-- Gestão de Pessoas -->
+      <ion-col size="12">
+        <ion-list-header>
+          <ion-label>Gestão de Pessoas</ion-label>
+        </ion-list-header>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="6">
+        <ion-card class="menu-card" routerLink="/cadastro-usuario">
+          <ion-card-content class="ion-text-center">
+            <ion-icon name="people-circle-outline" color="primary" style="font-size: 40px;"></ion-icon>
+            <p>Usuários</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="6">
+        <ion-card class="menu-card" routerLink="/cadastro-cliente">
+          <ion-card-content class="ion-text-center">
+            <ion-icon name="person-outline" color="primary" style="font-size: 40px;"></ion-icon>
+            <p>Clientes</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <ion-list-header>
+          <ion-label>Operações</ion-label>
+        </ion-list-header>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="6">
+        <ion-card class="menu-card" routerLink="/cadastro-produto">
+          <ion-card-content class="ion-text-center">
+            <ion-icon name="cube-outline" color="primary" style="font-size: 40px;"></ion-icon>
+            <p>Produtos</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="6">
+        <ion-card class="menu-card" routerLink="/venda">
+          <ion-card-content class="ion-text-center">
+            <ion-icon name="cart-outline" color="primary" style="font-size: 40px;"></ion-icon>
+            <p>Vendas</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="6">
+        <ion-card class="menu-card" routerLink="/receber">
+          <ion-card-content class="ion-text-center">
+            <ion-icon name="cash-outline" color="primary" style="font-size: 40px;"></ion-icon>
+            <p>Receber</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="6">
+        <ion-card class="menu-card" routerLink="/relatorios">
+          <ion-card-content class="ion-text-center">
+            <ion-icon name="analytics-outline" color="primary" style="font-size: 40px;"></ion-icon>
+            <p>Relatórios</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div class="ion-margin-top">
+    <ion-button expand="block" color="danger" (click)="sair()" fill="outline">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      Sair do Sistema
+    </ion-button>
+  </div>
+</ion-content>

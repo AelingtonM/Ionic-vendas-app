@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Cadastro de Clientes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Formulário de Cadastro -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Novo Cliente</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-label position="stacked">Nome</ion-label>
+        <ion-input type="text" [(ngModel)]="nome" placeholder="Digite o nome completo"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-label position="stacked">CPF</ion-label>
+        <ion-input type="text" [(ngModel)]="cpf" placeholder="000.000.000-00"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-label position="stacked">Telefone</ion-label>
+        <ion-input type="tel" [(ngModel)]="telefone" placeholder="(00) 00000-0000"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="ion-margin-top" (click)="salvar()">
+        Salvar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de Clientes -->
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Clientes Cadastrados</ion-label>
+    </ion-list-header>
+
+    <ion-item-sliding *ngFor="let c of clientes; let i = index">
+      <ion-item>
+        <ion-label>
+          <h2>{{ c.nome }}</h2>
+          <p>CPF: {{ c.cpf }} | Tel: {{ c.telefone }}</p>
+        </ion-label>
+        <ion-button slot="end" color="danger" (click)="excluir(i)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Botão Voltar -->
+  <div class="ion-margin-top">
+    <ion-button expand="block" fill="outline" (click)="voltar()">
+      Voltar para o Menu
+    </ion-button>
+  </div>
+</ion-content>

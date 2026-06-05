@@ -1,0 +1,33 @@
+.welcome-container {
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.welcome-container h1 {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--ion-color-primary);
+}
+
+.welcome-container p {
+  color: #666;
+  font-size: 16px;
+}
+
+.menu-card {
+  margin: 10px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.menu-card:active {
+  transform: scale(0.95);
+}
+
+.menu-card p {
+  margin-top: 10px;
+  font-weight: 500;
+  color: #333;
+}

@@ -1,0 +1,72 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Registro de Vendas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Formulário de Venda -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Nova Venda</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-label position="stacked">Cliente</ion-label>
+        <ion-input type="text" [(ngModel)]="cliente" placeholder="Nome do Cliente"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-label position="stacked">Produto</ion-label>
+        <ion-input type="text" [(ngModel)]="produto" placeholder="Nome do Produto"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-label position="stacked">Quantidade</ion-label>
+        <ion-input type="number" [(ngModel)]="quantidade" (ionChange)="calcularTotal()" placeholder="0"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-label position="stacked">Valor Unitário</ion-label>
+        <ion-input type="number" [(ngModel)]="valor" (ionChange)="calcularTotal()" placeholder="0.00"></ion-input>
+      </ion-item>
+
+      <div class="ion-text-center ion-margin-top">
+        <strong>Total da Venda: R$ {{ totalVenda | number:'1.2-2' }}</strong>
+      </div>
+
+      <ion-button expand="block" class="ion-margin-top" (click)="salvar()">
+        Finalizar Venda
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de Vendas -->
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Vendas Realizadas</ion-label>
+    </ion-list-header>
+
+    <ion-item-sliding *ngFor="let v of vendas; let i = index">
+      <ion-item>
+        <ion-label>
+          <h2 style="font-weight: bold;">{{ v.cliente }}</h2>
+          <p>
+            {{ v.produto }} - {{ v.quantidade }} un. x R$ {{ v.valorUnitario | number:'1.2-2' }}
+          </p>
+          <p><strong>Total: R$ {{ v.valorTotal | number:'1.2-2' }}</strong></p>
+        </ion-label>
+        <ion-button slot="end" color="danger" (click)="excluir(i)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Botão Voltar -->
+  <div class="ion-margin-top">
+    <ion-button expand="block" fill="outline" (click)="voltar()">
+      Voltar para o Menu
+    </ion-button>
+  </div>
+</ion-content>

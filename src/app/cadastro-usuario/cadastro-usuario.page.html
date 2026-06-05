@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Cadastro de Usuários</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Formulário de Cadastro -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Novo Usuário</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-label position="stacked">Nome</ion-label>
+        <ion-input type="text" [(ngModel)]="nome" placeholder="Digite o nome"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-label position="stacked">Usuário</ion-label>
+        <ion-input type="text" [(ngModel)]="usuario" placeholder="Digite o usuário"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-label position="stacked">Senha</ion-label>
+        <ion-input type="password" [(ngModel)]="senha" placeholder="Digite a senha"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="ion-margin-top" (click)="salvar()">
+        Salvar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de Usuários -->
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Usuários Cadastrados</ion-label>
+    </ion-list-header>
+
+    <ion-item-sliding *ngFor="let u of usuarios; let i = index">
+      <ion-item>
+        <ion-label>
+          <h2>{{ u.nome }}</h2>
+          <p>{{ u.usuario }}</p>
+        </ion-label>
+        <ion-button slot="end" color="danger" (click)="excluir(i)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Botão Voltar -->
+  <div class="ion-margin-top">
+    <ion-button expand="block" fill="outline" (click)="voltar()">
+      Voltar para o Menu
+    </ion-button>
+  </div>
+</ion-content>

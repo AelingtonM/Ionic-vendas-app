@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+    <ion-card style="width: 100%; max-width: 400px;">
+      <ion-card-header>
+        <ion-card-title class="ion-text-center">Acesso ao Sistema</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item lines="full">
+          <ion-label position="stacked">Usuário</ion-label>
+          <ion-input type="text" [(ngModel)]="usuario" placeholder="Digite seu usuário"></ion-input>
+        </ion-item>
+
+        <ion-item lines="full" class="ion-margin-top">
+          <ion-label position="stacked">Senha</ion-label>
+          <ion-input type="password" [(ngModel)]="senha" placeholder="Digite sua senha"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" class="ion-margin-top" (click)="login()">
+          Entrar
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

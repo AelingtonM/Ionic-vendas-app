@@ -1,0 +1,68 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Relatórios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-grid>
+    <ion-row>
+      <!-- Total de Produtos -->
+      <ion-col size="6">
+        <ion-card color="light">
+          <ion-card-header>
+            <ion-card-title style="font-size: 14px; color: #666;">Produtos</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <h1 style="font-size: 24px; font-weight: bold; margin: 0;">{{ totalProdutos }}</h1>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <!-- Total de Clientes -->
+      <ion-col size="6">
+        <ion-card color="light">
+          <ion-card-header>
+            <ion-card-title style="font-size: 14px; color: #666;">Clientes</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <h1 style="font-size: 24px; font-weight: bold; margin: 0;">{{ totalClientes }}</h1>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <!-- Total de Vendas -->
+      <ion-col size="6">
+        <ion-card color="light">
+          <ion-card-header>
+            <ion-card-title style="font-size: 14px; color: #666;">Vendas</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <h1 style="font-size: 24px; font-weight: bold; margin: 0;">{{ totalVendas }}</h1>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <!-- Total a Receber -->
+      <ion-col size="6">
+        <ion-card color="light">
+          <ion-card-header>
+            <ion-card-title style="font-size: 14px; color: #666;">A Receber</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <h1 style="font-size: 24px; font-weight: bold; margin: 0;">R$ {{ totalReceber | number:'1.2-2' }}</h1>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Botão Voltar -->
+  <div class="ion-margin-top">
+    <ion-button expand="block" fill="outline" (click)="voltar()">
+      Voltar para o Menu
+    </ion-button>
+  </div>
+</ion-content>
